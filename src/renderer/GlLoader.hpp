@@ -18,13 +18,27 @@
 using GLchar = char;
 using GLsizeiptr = std::ptrdiff_t;
 
+#ifndef GL_ARRAY_BUFFER
 constexpr GLenum GL_ARRAY_BUFFER = 0x8892;
+#endif
+#ifndef GL_STREAM_DRAW
 constexpr GLenum GL_STREAM_DRAW = 0x88E0;
+#endif
+#ifndef GL_STATIC_DRAW
 constexpr GLenum GL_STATIC_DRAW = 0x88E4;
+#endif
+#ifndef GL_VERTEX_SHADER
 constexpr GLenum GL_VERTEX_SHADER = 0x8B31;
+#endif
+#ifndef GL_FRAGMENT_SHADER
 constexpr GLenum GL_FRAGMENT_SHADER = 0x8B30;
+#endif
+#ifndef GL_COMPILE_STATUS
 constexpr GLenum GL_COMPILE_STATUS = 0x8B81;
+#endif
+#ifndef GL_LINK_STATUS
 constexpr GLenum GL_LINK_STATUS = 0x8B82;
+#endif
 
 namespace engine::gl {
 
