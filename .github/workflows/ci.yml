@@ -1,16 +1,43 @@
-﻿name: Particle & Physics Engine CI
+name: Particle & Physics Engine CI
+
 on:
   push:
     branches: [ main, master ]
   pull_request:
     branches: [ main, master ]
+  workflow_dispatch:
+
 jobs:
-  physics-tests:
-    name: Physics Core & Unit Tests (Linux GCC)
+  physics-tests-and-bench:
+    name: Headless Physics Core & Tests (Linux GCC)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - run: |
-          cmake -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=ON
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Configure & Build Core + Tests
+        run: |
+          cmake -B build -DBUILD_SANDBOX=OFF -DBUILD_TESTS=ON
           cmake --build build -j
-      - run: ctest --test-dir build --output-on-failure
+
+      - name: Run Physics Unit Tests & Benchmark
+        run: |
+          ctest --test-dir build --output-on-failure
+          ./build/particle_bench
+
+  sandbox-opengl-build:
+    name: Full OpenGL + Dear ImGui Sandbox Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Install OpenGL & X11 Dev Headers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgl1-mesa-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libxext-dev wayland-protocols libwayland-bin libwayland-dev libxkbcommon-dev
+
+      - name: Configure & Build OpenGL Sandbox
+        run: |
+          cmake -B build-sandbox -DBUILD_SANDBOX=ON -DBUILD_TESTS=OFF
+          cmake --build build-sandbox -j
